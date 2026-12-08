@@ -167,7 +167,7 @@ body {
 
 body {
     font-family: var(--font-primary);
-    background-color: #FFFCF4;
+    background-color: var(--color-background);
     color: var(--color-text);
 }
 
@@ -210,12 +210,18 @@ body {
             font-size: clamp(1rem, 2vw, 1.5rem);
             font-weight: 400;
             text-transform: uppercase;
+
+            transition: color .3s ease;
+
+            &:hover {
+                color: var(--color-pink);
+            }
         }
 
     }
 }
 
-@media (max-width:48rem) {
+@media (max-width:768px) {
     .Header {
         padding: 1rem 0;
 
@@ -314,7 +320,7 @@ body {
     }
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 768px) {
 
     .Main {
 
@@ -326,11 +332,11 @@ body {
                 gap: 2rem;
 
                 .Contact-h1 {
-                    font-size: 3rem;
+                    font-size: clamp(2.5rem, 11vw, 5rem)
                 }
 
                 .Contact-email {
-                    font-size: 1rem;
+                    font-size: 1.125rem;
                 }
             }
 

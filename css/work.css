@@ -147,6 +147,21 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
+@keyframes slideUpIn {
+    from {
+        opacity: 0;
+        transform: translateY(2rem);
+        filter: blur(0.25rem);
+
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
 /* CUSTOM PROPERTIES */
 
 :root {
@@ -166,7 +181,7 @@ body {
 
 body {
     font-family: var(--font-primary);
-    background-color: #FFFCF4;
+    background-color:var(--color-background);
     color: var(--color-text);
 }
 
@@ -179,6 +194,11 @@ body {
     display: flex;
     flex-flow: row nowrap;
     align-items: center;
+
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--color-background);
 
     .Header-logo {
         width: 12rem;
@@ -214,7 +234,7 @@ body {
     }
 }
 
-@media (max-width:48rem) {
+@media (max-width:768px) {
     .Header {
         padding: 1rem 0;
 
@@ -278,22 +298,24 @@ body {
         grid-template-columns: repeat(2, 1fr);
         align-items: center;
         gap: 3rem;
+
+        animation: slideUpIn linear;
+        animation-timeline: view();
+        animation-range: entry 0% cover 50%;
     }
 
     .Work-image {
         width: 100%;
-        min-height: 20rem;
-
-
+        
     }
 
     .Work-info {
         width: 100%;
         max-width: 20rem;
-        
-        margin:0 auto;
 
-    
+        margin: 0 auto;
+
+
         display: flex;
         flex-flow: column nowrap;
         align-items: flex-start;
@@ -322,60 +344,66 @@ body {
 
             transition: background-color 0.3s ease;
         }
-        .Work-link:hover{
+
+        .Work-link:hover {
             background-color: var(--color-pink);
         }
 
     }
 }
 
-@media(max-width:48rem){
+@media(max-width:768px) {
 
-    .Main{
+    .Main {
 
-        .Main-header{
+        .Main-header {
             padding: 2rem 0;
 
-            .Main-wrapper{
+            .Main-wrapper {
                 padding: 0 5%;
-                
-                .Main-h1{
+
+                .Main-h1 {
                     font-size: 2.25rem;
                 }
             }
         }
     }
-    .Work{
+
+    .Work {
         padding: 2rem 0;
 
-        .Work-category{
+        .Work-category {
             padding: 2rem 0;
 
 
             display: grid;
-           
+
             gap: 2rem;
         }
-        .Work-info{
 
-            .Work-h2{
+        .Work-info {
+
+            .Work-h2 {
                 font-size: 2.25rem;
                 line-height: 1.1;
             }
         }
     }
 }
-@media (max-width: 36rem) {
+
+@media (max-width: 576px) {
     .Work {
 
         .Work-category {
             grid-template-columns: 1fr;
             gap: 2rem;
         }
-        .Work-image{
+    
+
+        .Work-image {
             width: 100%;
             max-width: 20rem;
-            
+
             margin: 0 auto;
         }
 
@@ -448,7 +476,7 @@ body {
     }
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 768px) {
     .Footer {
         padding: 4rem 5% 3rem;
 

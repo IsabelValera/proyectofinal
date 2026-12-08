@@ -148,6 +148,20 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
+@keyframes slideUpIn {
+    from {
+        opacity: 0;
+        transform: translateY(2rem);
+        filter: blur(0.25rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
 /* CUSTOM PROPERTIES */
 
 :root {
@@ -167,7 +181,7 @@ body {
 
 body {
     font-family: var(--font-primary);
-    background-color: #FFFCF4;
+    background-color: var(--color-background);
     color: var(--color-text);
 }
 
@@ -180,6 +194,11 @@ body {
     display: flex;
     flex-flow: row nowrap;
     align-items: center;
+
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--color-background);
 
     .Header-logo {
         width: 12rem;
@@ -210,12 +229,18 @@ body {
             font-size: clamp(1rem, 2vw, 1.5rem);
             font-weight: 400;
             text-transform: uppercase;
+
+            transition: color .3s ease;
+
+            &:hover {
+                color: var(--color-pink);
+            }
         }
 
     }
 }
 
-@media (max-width:48rem) {
+@media (max-width:768px) {
     .Header {
         padding: 1rem 0;
 
@@ -261,6 +286,8 @@ body {
         background-color: var(--color-background);
         padding: 4.5rem 0 6rem;
 
+
+
         .Intro-wrapper {
             width: 90%;
             max-width: 72rem;
@@ -270,6 +297,7 @@ body {
             grid-template-columns: 2fr 3fr;
             align-items: start;
             gap: 5rem;
+
         }
 
         .Intro-info {
@@ -316,6 +344,10 @@ body {
             display: flex;
             flex-flow: column nowrap;
             gap: 3rem;
+
+            animation: slideUpIn linear;
+            animation-timeline: view();
+            animation-range: entry 0% cover 30%;
         }
 
         .Skills-h2 {
@@ -375,6 +407,10 @@ body {
             display: grid;
             grid-template-columns: 20rem 1fr;
             gap: 5rem;
+
+            animation: slideUpIn linear;
+            animation-timeline: view();
+            animation-range: entry 0% cover 30%;
         }
 
         .Experience-h2 {
@@ -450,7 +486,7 @@ body {
     }
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 1024px) {
 
     .Main {
 
@@ -615,7 +651,7 @@ body {
     }
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 768px) {
     .Footer {
         padding: 4rem 5% 3rem;
 
