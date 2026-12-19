@@ -1,0 +1,43 @@
+/* Revista 3D integrada con ayuda de IA. */
+.Hero-object--revista {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Hero-revistaPoster,
+.Hero-revistaCanvas {
+    width: 160%;
+    max-width: none;
+    aspect-ratio: 1 / 1;
+    position: absolute;
+    display: block;
+}
+
+.Hero-revistaPoster[hidden],
+.Hero-revistaCanvas[hidden] {
+    display: none;
+}
+
+
+
+@media (max-width: 1028px) {
+    .Hero-object--revista {
+        max-width: 30rem;
+        margin: 0 auto;
+    }
+
+    .Hero-revistaPoster,
+    .Hero-revistaCanvas {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .Hero-object--revista {
+        max-width: 22rem;
+    }
+}

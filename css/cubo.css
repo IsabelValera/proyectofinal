@@ -1,0 +1,52 @@
+/* Cubo 3D integrado con ayuda de IA.
+   Reservamos el mismo espacio para la imagen inicial y el canvas. */
+.Hero-object--cubo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    bottom: 7rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Hero-poster,
+.Hero-canvas {
+    width: 145%;
+    max-width: none;
+    aspect-ratio: 1 / 1;
+    display: block;
+    flex-shrink: 0;
+}
+
+.Hero-canvas[hidden],
+.Hero-poster[hidden] {
+    display: none;
+}
+
+.Hero-canvas {
+    transition: transform .45s ease;
+}
+
+.Hero-canvas.isActive {
+    transform: rotate(6deg);
+}
+
+@media (max-width: 1028px) {
+    .Hero-object--cubo {
+        max-width: 22rem;
+        bottom: 0;
+        margin: 0 auto;
+    }
+
+    .Hero-poster,
+    .Hero-canvas {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .Hero-object--cubo {
+        max-width: 20rem;
+    }
+}

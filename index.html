@@ -8,8 +8,14 @@
     <meta name="description"
         content="Portfolio of Isabel Valera, multidisciplinary graphic designer. Explore branding, editorial design, digital projects and UX/UI work.">
     <title>Isabel Valera</title>
+
     <script src="js/index.js" defer></script>
+    <script src="js/cubo.js" defer></script>
+    <script src="js/revista.js" defer></script>
+
     <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/cubo.css">
+    <link rel="stylesheet" href="css/revista.css">
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Space+Mono:wght@400;700&amp;display=swap">
 </head>
@@ -50,6 +56,7 @@
     <main class="Main">
 
         <!--Hero-->
+        <!-- Integración de modelos 3D con apoyo de inteligencia artificial -->
 
         <div class="Hero">
             <div class="Hero-objects">
@@ -59,8 +66,16 @@
                         <h2 class="Hero-h2">branding &amp; identity</h2>
 
                         <div class="Hero-objectWrapper">
-                            <div class="Hero-object">
-                                <img class="Hero-img" src="assets/branding.webp" alt="Cubo 3D Branding & Identity">
+                            <div class="Hero-object Hero-object--cubo">
+
+                                <!-- Cubo 3D integrado con ayuda de IA -->
+
+                                <img class="Hero-poster" src="assets/cubo-inicio.png"
+                                    alt="Cubo de felpa Branding & Identity">
+
+                                <canvas class="Hero-canvas" width="352" height="352" hidden>
+                                    Cubo de felpa Branding & Identity
+                                </canvas>
                             </div>
                         </div>
                     </a>
@@ -71,8 +86,15 @@
                         <h2 class="Hero-h2">editorial &amp; print</h2>
 
                         <div class="Hero-objectWrapper">
-                            <div class="Hero-object">
-                                <img class="Hero-img" src="assets/editorial.webp" alt="Revista para Editorial & Print">
+                            <div class="Hero-object Hero-object--revista">
+                                <!-- Revista 3D integrada con ayuda de IA -->
+
+                                <img class="Hero-revistaPoster" src="assets/revista-inicio.png"
+                                    alt="Revista Editorial &amp; Print">
+
+                                <canvas class="Hero-revistaCanvas" hidden>
+                                    Revista Editorial &amp; Print
+                                </canvas>
                             </div>
                         </div>
                     </a>
@@ -132,14 +154,23 @@
                             <button type="button" class="Slider-previous">
                                 ◀
                             </button>
-                            <img src="assets/branding.webp" alt="Cubo 3D de Branding &amp; Identity" class="Slider-img Slider-img--brand">
-                           
-                             <img src="assets/editorial.webp" alt="Revista 3D de Editorial &amp; Print" class="Slider-img Slider-img--editorial">
-                           
-                             <img src="assets/social.webp" alt="Camara 3D de Social &amp; Digital" class="Slider-img Slider-img--digital">
-                            
-                             <img src="assets/web.webp" alt="Raton 3D de Web &amp; Ux/UI" class="Slider-img Slider-img--web">
-                            
+
+
+
+                            <img src="assets/branding.webp" alt="Cubo 3D de Branding &amp; Identity"
+                                class="Slider-img Slider-img--brand">
+
+                            <img src="assets/editorial.webp" alt="Revista 3D de Editorial &amp; Print"
+                                class="Slider-img Slider-img--editorial">
+
+                            <img src="assets/social.webp" alt="Camara 3D de Social &amp; Digital"
+                                class="Slider-img Slider-img--digital">
+
+                            <img src="assets/web.webp" alt="Raton 3D de Web &amp; Ux/UI"
+                                class="Slider-img Slider-img--web">
+
+
+
 
                             <button type="button" class="Slider-next">
                                 ▶
