@@ -2,6 +2,10 @@
     font-size: 100%;
     font-family: system-ui, sans-serif;
     scroll-behavior: smooth;
+
+    /* Personalizacion de la barra de scroll */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-blue) transparent;
 }
 
 *,
@@ -181,7 +185,7 @@ body {
 
 body {
     font-family: var(--font-primary);
-    background-color:var(--color-background);
+    background-color: var(--color-background);
     color: var(--color-text);
 }
 
@@ -299,15 +303,71 @@ body {
         align-items: center;
         gap: 3rem;
 
-        animation: slideUpIn linear;
-        animation-timeline: view();
-        animation-range: entry 0% cover 50%;
     }
+
+    .Work-category--editorial {
+        animation: slideUpIn linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+
+    .Work-category--digital {
+        animation: slideUpIn linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+
+    .Work-category--web {
+        animation: slideUpIn linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+
+    /* ACCESIBILIDAD - REDUCIR MOVIMIENTO CON AYUDA DE IA */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .Work-category--editorial,
+        .Work-category--digital,
+        .Work-category--web {
+            animation: none;
+        }
+    }
+
+
+    /* Integración de objetos 3D mediante Canvas con ayuda de IA.
+   La IA ha asistido en la adaptación y configuración de los modelos,
+   respetando el diseño y la estructura original del portfolio. */
+
 
     .Work-image {
         width: 100%;
-        
+        aspect-ratio: 1 / 1;
+
+        position: relative;
     }
+
+    .Work-poster,
+    .Work-canvas {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+
+        display: block;
+    }
+
+    .Work-poster[hidden],
+    .Work-canvas[hidden] {
+        display: none;
+    }
+
+
+    .Work-image--editorial .Work-poster,
+    .Work-image--editorial .Work-canvas,
+    .Work-image--digital .Work-poster,
+    .Work-image--digital .Work-canvas {
+        transform: scale(1.15);
+    }
+
 
     .Work-info {
         width: 100%;
@@ -398,7 +458,7 @@ body {
             grid-template-columns: 1fr;
             gap: 2rem;
         }
-    
+
 
         .Work-image {
             width: 100%;
@@ -418,7 +478,7 @@ body {
     width: 100%;
     background-color: var(--color-yellow);
 
-    padding: 6rem 5% 4rem;
+    padding: 6rem 4rem 4rem;
 
     .Footer-top {
         border-bottom: 0.125rem solid var(--color-text);
@@ -432,7 +492,7 @@ body {
 
         .Footer-h2 {
             font-family: var(--font-primary);
-            font-size: 4rem;
+            font-size: 4.5rem;
             font-weight: 500;
         }
 
@@ -440,7 +500,7 @@ body {
             color: var(--color-text);
 
             font-family: var(--font-secondary);
-            font-size: 1.25rem;
+            font-size: 1.75rem;
             text-decoration: none;
 
             transition: color 0.3s ease;
@@ -448,7 +508,7 @@ body {
     }
 
     .Footer-nav {
-        transition: color 0.3s ease;
+
 
         .Footer-ul {
             margin: 2rem 0 0;
@@ -464,21 +524,23 @@ body {
             color: var(--color-text);
 
             font-family: var(--font-secondary);
-            font-size: 1rem;
+            font-size: 1.15rem;
             text-decoration: none;
             text-transform: uppercase;
+
+            transition: color 0.3s ease;
         }
     }
 
     .Footer-email:hover,
     .Footer-link:hover {
-        color: var(--color-pink);
+        color: var(--color-blue);
     }
 }
 
 @media (max-width: 768px) {
     .Footer {
-        padding: 4rem 5% 3rem;
+        padding: 4rem 1.5rem 3rem;
 
         .Footer-top {
             flex-flow: column nowrap;

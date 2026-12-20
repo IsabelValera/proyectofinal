@@ -2,6 +2,10 @@
     font-size: 100%;
     font-family: system-ui, sans-serif;
     scroll-behavior: smooth;
+
+    /* Personalizacion de la barra de scroll */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-pink) transparent;
 }
 
 *,
@@ -146,19 +150,19 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
-@keyframes slideUpIn {
+
+@keyframes imageReveal {
     from {
         opacity: 0;
-        transform: translateY(2rem);
-        filter: blur(0.25rem);
+        clip-path: inset(45% 20% 45% 20%);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
+        clip-path: inset(0% 0% 0% 0%);
     }
 }
+
 /* CUSTOM PROPERTIES */
 
 :root {
@@ -278,7 +282,7 @@ body {
         padding: 0.5rem 0.75rem;
 
         font-family: var(--font-secondary);
-        font-size: 0.75rem;
+        font-size: 0.875rem;
         text-decoration: none;
         text-transform: uppercase;
         transition: background-color 0.3s ease, color 0.3s ease;
@@ -351,12 +355,12 @@ body {
 
             .Hero-img--right {
                 width: 25%;
-                right: -10%;
+                right: 0;
             }
 
             .Hero-img--left {
                 width: 40%;
-                left: -9%;
+                left: 0;
             }
         }
 
@@ -368,7 +372,7 @@ body {
         max-width: 72rem;
 
         margin: 0 auto;
-        padding: 0 0 3rem ;
+        padding: 0 0 3rem;
 
         .Project-row {
             width: 100%;
@@ -380,15 +384,14 @@ body {
             align-items: center;
             gap: 3rem;
 
-            animation: slideUpIn linear;
-            animation-timeline: view();
-            animation-range: entry 0% cover 30%;
         }
 
         .Project-media {
             width: 100%;
 
             position: relative;
+
+
 
             .Project-image {
                 width: 100%;
@@ -397,6 +400,10 @@ body {
 
                 position: relative;
                 z-index: 1;
+
+                animation: imageReveal linear;
+                animation-timeline: view();
+                animation-range: entry 0% cover 30%;
             }
 
             .Project-fries {
@@ -411,7 +418,7 @@ body {
 
                 top: 30%;
                 right: 17%;
-                
+
             }
 
             .Project-fries--top {
@@ -427,6 +434,9 @@ body {
 
                 position: absolute;
                 z-index: 2;
+                animation: imageReveal linear;
+                animation-timeline: view();
+                animation-range: entry 0% cover 30%;
             }
 
             .Project-overlay--girl {
@@ -436,6 +446,10 @@ body {
                 left: 25%;
 
                 transform: rotate(-3deg);
+
+                animation: imageReveal linear;
+                animation-timeline: view();
+                animation-range: entry 0% cover 30%;
             }
 
             .Project-overlay--cap {
@@ -491,39 +505,37 @@ body {
     }
 
     .NextProject {
-    width: 100%;
-    background-color: var(--color-pink);
-    padding: 2rem 0;
-
-    .NextProject-wrapper {
         width: 100%;
-        padding: 0 3.6rem;
+        background-color: var(--color-pink);
+        padding: 3rem 0;
 
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        align-items: center;
-        gap: 3rem;
-    }
+        .NextProject-wrapper {
+            width: 100%;
+            padding: 0 4rem;
 
-    .NextProject-h2 {
-        color: var(--color-text);
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            align-items: center;
+            gap: 3rem;
+        }
 
-        font-family: var(--font-primary);
-        font-size: 2.5rem;
-        font-weight: 500;
-        text-transform: uppercase;
-    }
+        .NextProject-h2 {
+            font-family: var(--font-primary);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 500;
+            text-transform: uppercase;
+        }
 
-    .NextProject-media {
-        width: 100%;
+        .NextProject-media {
+            width: 100%;
 
-        display: flex;
-        justify-content: flex-end;
+            display: flex;
+            justify-content: flex-end;
+        }
 
         .NextProject-link {
             width: 100%;
             max-width: 25rem;
-
             overflow: hidden;
         }
 
@@ -539,9 +551,8 @@ body {
         }
     }
 }
-}
 
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
 
     .Main {
 
@@ -570,10 +581,20 @@ body {
     .Main .Hero {
         margin-bottom: 0.5rem;
 
-        .Hero-img {
-            display: none;
+        .Hero-wrapper {
 
+            .Hero-img--left {
+                width: 35%;
+                transform: translateY(2rem);
+            }
+
+
+            .Hero-img--right {
+                width: 25%;
+                transform: translateY(1rem);
+            }
         }
+
     }
 
     .Main .Project {
@@ -586,7 +607,8 @@ body {
             flex-flow: column nowrap;
             gap: 2rem;
         }
-        .Project-row--brand{
+
+        .Project-row--brand {
             flex-flow: column-reverse nowrap;
         }
 
@@ -611,30 +633,70 @@ body {
         }
 
         .Project-media {
+            display: flex;
+            flex-flow: column nowrap;
+            gap: 1rem;
 
+
+            .Project-image,
             .Project-overlay {
-                display: none;
+                width: 100%;
+                position: static;
+                transform: none;
             }
-            .Project-fries{
-                display: none;
+
+
+            .Project-fries {
+                width: 100%;
+                position: absolute;
+                z-index: 0;
+                left: 50%;
+                transform: translateX(-50%);
+
+            }
+
+            .Project-fries--left {
+                top: 30%;
+                right: auto;
+            }
+
+            .Project-fries--top {
+                bottom: 70%;
+                right: auto;
             }
         }
+
+
     }
+}
+
+@media (max-width: 768px) {
 
     .Main .NextProject {
 
         .NextProject-wrapper {
-            padding: 0 5%;
+            padding: 0 1.5rem;
 
-            gap: 1rem;
+            display: flex;
+            flex-flow: column nowrap;
+            align-items: flex-start;
+            gap: 2rem;
         }
 
         .NextProject-h2 {
-            font-size: 1.5rem;
+            font-size: 2.5rem;
         }
 
-        
-}
+        .NextProject-media {
+            width: 100%;
+            justify-content: flex-start;
+        }
+
+        .NextProject-link {
+            width: 100%;
+            max-width: 25rem;
+        }
+    }
 }
 
 
@@ -645,7 +707,7 @@ body {
     width: 100%;
     background-color: var(--color-yellow);
 
-    padding: 6rem 5% 4rem;
+    padding: 6rem 4rem 4rem;
 
     .Footer-top {
         border-bottom: 0.125rem solid var(--color-text);
@@ -659,7 +721,7 @@ body {
 
         .Footer-h2 {
             font-family: var(--font-primary);
-            font-size: 4rem;
+            font-size: 4.5rem;
             font-weight: 500;
         }
 
@@ -667,7 +729,7 @@ body {
             color: var(--color-text);
 
             font-family: var(--font-secondary);
-            font-size: 1.25rem;
+            font-size: 1.75rem;
             text-decoration: none;
 
             transition: color 0.3s ease;
@@ -675,7 +737,7 @@ body {
     }
 
     .Footer-nav {
-        transition: color 0.3s ease;
+
 
         .Footer-ul {
             margin: 2rem 0 0;
@@ -691,21 +753,23 @@ body {
             color: var(--color-text);
 
             font-family: var(--font-secondary);
-            font-size: 1rem;
+            font-size: 1.15rem;
             text-decoration: none;
             text-transform: uppercase;
+
+            transition: color 0.3s ease;
         }
     }
 
     .Footer-email:hover,
     .Footer-link:hover {
-        color: var(--color-pink);
+        color: var(--color-blue);
     }
 }
 
 @media (max-width: 768px) {
     .Footer {
-        padding: 4rem 5% 3rem;
+        padding: 4rem 1.5rem 3rem;
 
         .Footer-top {
             flex-flow: column nowrap;

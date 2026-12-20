@@ -1,0 +1,73 @@
+/* SLIDER 3D CON AYUAD DE LA IA*/
+
+/* SLIDER 3D */
+
+.Slider-cuboPoster,
+.Slider-revistaPoster,
+.Slider-camaraPoster,
+.Slider-ratonPoster {
+    width: 100%;
+}
+
+.Slider-cuboCanvas,
+.Slider-revistaCanvas,
+.Slider-camaraCanvas,
+.Slider-ratonCanvas {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+}
+
+.Slider-cuboCanvas {
+    transform: scale(1.2);
+}
+
+.Slider-revistaCanvas {
+    position: relative;
+    bottom: 1.5rem;
+}
+
+.Slider-camaraCanvas {
+    transform: scale(1.3);
+}
+.Slider-ratonCanvas {
+    position: relative;
+    bottom: 2rem;
+    transform: scale(1);
+}
+
+.Slider-cuboCanvas[hidden],
+.Slider-cuboPoster[hidden],
+.Slider-revistaCanvas[hidden],
+.Slider-revistaPoster[hidden],
+.Slider-camaraCanvas[hidden],
+.Slider-camaraPoster[hidden],
+.Slider-ratonCanvas[hidden],
+.Slider-ratonPoster[hidden] {
+    display: none;
+}
+
+/* RESPONSIVE - SLIDER 3D */
+
+@media (max-width: 1200px) {
+    .Slider-revistaCanvas {
+        bottom: 0.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .Slider-img--editorial,
+    .Slider-img--web {
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        margin: auto;
+    }
+
+    .Slider-revistaCanvas,
+    .Slider-ratonCanvas {
+        bottom: 0;
+    }
+
+}

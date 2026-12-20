@@ -4,10 +4,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <meta name="description"
+    <meta name="description"
         content="Discover selected graphic design projects by Isabel Valera across branding, editorial, digital design and UX/UI.">
-    <title>WORK</title>
+    <title>Selected Work — Graphic Design Portfolio | Isabel Valera</title>
+
+    <!-- Open Graph -->
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:title" content="Selected Work — Graphic Design Portfolio | Isabel Valera">
+
+    <meta property="og:description"
+        content="Discover selected graphic design projects by Isabel Valera across branding, editorial, digital design and UX/UI.">
+
+    <meta property="og:url" content="https://isabelvalera.github.io/proyectofinal/work.html">
+
+    <meta property="og:image" content="https://isabelvalera.github.io/proyectofinal/assets/opengraph.webp">
+
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta property="og:image:alt"
+        content="Graphic design portfolio of Isabel Valera featuring branding, editorial, digital and UX/UI projects.">
+
+    <!-- Twitter -->
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta name="twitter:title" content="Selected Work — Graphic Design Portfolio | Isabel Valera">
+
+    <meta name="twitter:description"
+        content="Explore selected branding, editorial, digital design and UX/UI projects by Isabel Valera.">
+
+    <meta name="twitter:image" content="https://isabelvalera.github.io/proyectofinal/assets/opengraph.webp">
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
     <link rel="stylesheet" href="css/work.css">
+
+    <script src="js/cubo.js" defer></script>
+    <script src="js/work-cubo.js" defer></script>
+    <script src="js/revista.js" defer></script>
+    <script src="js/work-revista.js" defer></script>
+    <script src="js/camara.js" defer></script>
+    <script src="js/work-camara.js" defer></script>
+    <script src="js/raton.js" defer></script>
+    <script src="js/work-raton.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Space+Mono:wght@400;700&amp;display=swap">
 </head>
@@ -20,7 +66,7 @@
     <header class="Header">
         <div class="Header-wrapper">
 
-            <a href="index.html" class="Header-logoLink">
+            <a href="index.html" class="Header-logoLink"  title="Go to homepage">
                 <img src="assets/logo-svg.svg" class="Header-logo" alt="Logo isabel valera">
             </a>
 
@@ -28,13 +74,13 @@
             <nav class="Header-nav">
                 <ul class="Header-ul">
                     <li class="Header-li">
-                        <a href="work.html" class="Header-link">work</a>
+                        <a href="work.html" class="Header-link" title="Explore my work">work</a>
                     </li>
                     <li class="Header-li">
-                        <a href="contact.html" class="Header-link">contact</a>
+                        <a href="contact.html" class="Header-link" title="Get in touch">contact</a>
                     </li>
                     <li class="Header-li">
-                        <a href="aboutme.html" class="Header-link">about me</a>
+                        <a href="aboutme.html" class="Header-link" title="Learn more about me">about me</a>
                     </li>
                 </ul>
             </nav>
@@ -53,9 +99,17 @@
 
         <div class="Work">
 
+            <!-- Integracion de objetos 3D con ayuda de la IA-->
+
             <article class="Work-category">
-                <div class="Work-image">
-                    <img class="Work-img" src="assets/branding.webp" alt="Cubo 3D de Branding &amp; Identity">
+                <div class="Work-image Work-image--branding">
+
+                    <img src="assets/cubo-inicio.png" class="Work-poster" alt="Cubo de felpa Branding &amp; Identity">
+
+                    <canvas class="Work-canvas Work-canvas--branding" width="352" height="352" hidden>
+                        Cubo tridimensional de Branding &amp; Identity
+                    </canvas>
+
                 </div>
 
                 <div class="Work-info">
@@ -67,7 +121,7 @@
                 </div>
             </article>
 
-            <article class="Work-category">
+            <article class="Work-category Work-category--editorial">
                 <div class="Work-info">
                     <h2 class="Work-h2">Editorial &amp; Print</h2>
                     <a href="work.html" class="Work-link">
@@ -75,14 +129,26 @@
                     </a>
                 </div>
 
-                <div class="Work-image">
-                    <img src="assets/editorial.webp" alt="Revista de Editorial &amp; Print" class="Work-img">
+                <div class="Work-image Work-image--editorial">
+
+                    <img src="assets/revista-inicio.png" class="Work-poster" alt="Revista Editorial &amp; Print">
+
+                    <canvas class="Work-canvas Work-canvas--editorial" width="352" height="352" hidden>
+                        Revista tridimensional de Editorial &amp; Print
+                    </canvas>
+
                 </div>
             </article>
 
-            <article class="Work-category">
-                <div class="Work-image">
-                    <img class="Work-img" src="assets/social.webp" alt="Camara Digital &amp; Social">
+            <article class="Work-category  Work-category--digital">
+                <div class="Work-image Work-image--digital">
+
+                    <img src="assets/camara-inicio.png" class="Work-poster" alt="Cámara de cartón Digital &amp; Social">
+
+                    <canvas class="Work-canvas Work-canvas--digital" width="352" height="352" hidden>
+                        Cámara tridimensional de Digital &amp; Social
+                    </canvas>
+
                 </div>
 
                 <div class="Work-info">
@@ -94,7 +160,7 @@
                 </div>
             </article>
 
-            <article class="Work-category">
+            <article class="Work-category  Work-category--web">
                 <div class="Work-info">
                     <h2 class="Work-h2">Web &amp; UX/UI</h2>
                     <a href="work.html" class="Work-link">
@@ -102,8 +168,14 @@
                     </a>
                 </div>
 
-                <div class="Work-image">
-                    <img src="assets/web.webp" alt="Raton Web &amp; Ux/UI" class="Work-img">
+                <div class="Work-image Work-image--web">
+
+                    <img src="assets/raton-inicio.png" class="Work-poster" alt="Ratón cromado de Web &amp; UX/UI">
+
+                    <canvas class="Work-canvas Work-canvas--web" width="352" height="352" hidden>
+                        Ratón tridimensional de Web &amp; UX/UI
+                    </canvas>
+
                 </div>
             </article>
 
@@ -112,31 +184,38 @@
     </main>
 
 
-     <!-- Footer -->
+    <!-- Footer -->
+
     <footer class="Footer">
 
         <div class="Footer-top">
             <h2 class="Footer-h2">let's talk</h2>
 
-            <a href="mailto:isabelsanchezvalera.94@gmail.com" class="Footer-email">isabelsanchezvalera.94@gmail.com</a>
+            <a href="mailto:isabelsanchezvalera.94@gmail.com" class="Footer-email" title="Send me an email">
+                isabelsanchezvalera.94@gmail.com
+            </a>
 
         </div>
 
         <nav class="Footer-nav">
             <ul class="Footer-ul">
                 <li class="Footer-li">
-                    <a href="https://www.linkedin.com/in/isabel-s%C3%A1nchez-valera-14609a1a1/" class="Footer-link" rel="noreferrer noopener" target="_blank">linkedin</a>
+                    <a href="https://www.linkedin.com/in/isabel-s%C3%A1nchez-valera-14609a1a1/" class="Footer-link"
+                        rel="noreferrer noopener" title="Visit my LinkedIn profile" target="_blank">linkedin</a>
                 </li>
                 <li class="Footer-li">
-                    <a href="https://www.instagram.com/vitacalamite" class="Footer-link" rel="noopener noreferrer" target="_blank">instagram</a>
+                    <a href="https://www.instagram.com/vitacalamite" class="Footer-link" rel="noopener noreferrer"
+                        title="Visit my Instagram profile" target="_blank">instagram</a>
                 </li>
                 <li class="Footer-li">
-                    <a href="https://www.behance.net/malasvecinas" class="Footer-link" rel="noopener noreferrer" target="_blank">Behance</a>
+                    <a href="https://www.behance.net/malasvecinas" class="Footer-link" rel="noopener noreferrer"
+                        title="Visit my Behance portfolio" target="_blank">Behance</a>
                 </li>
             </ul>
         </nav>
 
     </footer>
+
 </body>
 
 </html>

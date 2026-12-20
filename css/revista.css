@@ -10,7 +10,7 @@
 
 .Hero-revistaPoster,
 .Hero-revistaCanvas {
-    width: 160%;
+    width: 166%;
     max-width: none;
     aspect-ratio: 1 / 1;
     position: absolute;
@@ -24,10 +24,11 @@
 
 
 
-@media (max-width: 1028px) {
+@media (max-width: 1200px) {
     .Hero-object--revista {
         max-width: 30rem;
         margin: 0 auto;
+        bottom: 0;
     }
 
     .Hero-revistaPoster,

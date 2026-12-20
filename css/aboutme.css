@@ -3,6 +3,10 @@
     font-family: system-ui, sans-serif;
     scroll-behavior: smooth;
     --color-line: #fffcf4;
+
+    /* Personalizacion de la barra de scroll */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-pink) transparent;
 }
 
 *,
@@ -162,6 +166,7 @@ body {
     }
 }
 
+
 /* CUSTOM PROPERTIES */
 
 :root {
@@ -273,7 +278,7 @@ body {
             .Main-h1 {
                 color: var(--color-background);
                 font-family: var(--font-primary);
-                font-size: 7rem;
+                font-size: 5rem;
                 font-weight: 700;
                 line-height: 1;
                 text-transform: uppercase;
@@ -345,9 +350,11 @@ body {
             flex-flow: column nowrap;
             gap: 3rem;
 
+            
             animation: slideUpIn linear;
             animation-timeline: view();
             animation-range: entry 0% cover 30%;
+
         }
 
         .Skills-h2 {
@@ -408,6 +415,7 @@ body {
             grid-template-columns: 20rem 1fr;
             gap: 5rem;
 
+            
             animation: slideUpIn linear;
             animation-timeline: view();
             animation-range: entry 0% cover 30%;
@@ -430,6 +438,7 @@ body {
             display: grid;
             grid-template-columns: 8.75rem 1rem 1fr;
             gap: 1.5rem;
+
 
             .Experience-date {
                 color: var(--color-text);
@@ -461,6 +470,7 @@ body {
                 display: flex;
                 flex-flow: column nowrap;
                 gap: 0.75rem;
+
 
                 .Experience-h3 {
                     color: var(--color-text);
@@ -593,7 +603,7 @@ body {
     width: 100%;
     background-color: var(--color-yellow);
 
-    padding: 6rem 5% 4rem;
+    padding: 6rem 4rem 4rem;
 
     .Footer-top {
         border-bottom: 0.125rem solid var(--color-text);
@@ -607,7 +617,7 @@ body {
 
         .Footer-h2 {
             font-family: var(--font-primary);
-            font-size: 4rem;
+            font-size: 4.5rem;
             font-weight: 500;
         }
 
@@ -615,7 +625,7 @@ body {
             color: var(--color-text);
 
             font-family: var(--font-secondary);
-            font-size: 1.25rem;
+            font-size: 1.75rem;
             text-decoration: none;
 
             transition: color 0.3s ease;
@@ -623,7 +633,7 @@ body {
     }
 
     .Footer-nav {
-        transition: color 0.3s ease;
+
 
         .Footer-ul {
             margin: 2rem 0 0;
@@ -639,21 +649,23 @@ body {
             color: var(--color-text);
 
             font-family: var(--font-secondary);
-            font-size: 1rem;
+            font-size: 1.15rem;
             text-decoration: none;
             text-transform: uppercase;
+
+            transition: color 0.3s ease;
         }
     }
 
     .Footer-email:hover,
     .Footer-link:hover {
-        color: var(--color-pink);
+        color: var(--color-blue);
     }
 }
 
 @media (max-width: 768px) {
     .Footer {
-        padding: 4rem 5% 3rem;
+        padding: 4rem 1.5rem 3rem;
 
         .Footer-top {
             flex-flow: column nowrap;

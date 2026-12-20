@@ -32,7 +32,7 @@
     transform: rotate(6deg);
 }
 
-@media (max-width: 1028px) {
+@media (max-width: 1200px) {
     .Hero-object--cubo {
         max-width: 22rem;
         bottom: 0;
@@ -42,6 +42,7 @@
     .Hero-poster,
     .Hero-canvas {
         width: 100%;
+        right: 0;
     }
 }
 

@@ -1,0 +1,45 @@
+/* Camara 3D del Hero: complemento del CSS general y de la revista. */
+.Hero-object--camara {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    bottom: 7rem;
+}
+
+.Hero-camaraPoster,
+.Hero-camaraCanvas {
+    width: 170%;
+    max-width: none;
+    aspect-ratio: 1 / 1;
+    position: absolute;
+    display: block;
+}
+
+/* Respeta el atributo hidden al cargar o si falla el modelo. */
+.Hero-camaraPoster[hidden],
+.Hero-camaraCanvas[hidden] {
+    display: none;
+}
+
+@media (max-width: 1200px) {
+    .Hero-object--camara {
+        max-width: 25rem;
+        bottom: auto;
+        top: 0;
+        margin: 0 auto;
+    }
+
+    .Hero-camaraPoster,
+    .Hero-camaraCanvas {
+        width: 115%;
+    }
+}
+
+@media (max-width: 768px) {
+    .Hero-object--camara {
+        max-width: 22rem;
+    }
+}

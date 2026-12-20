@@ -2,6 +2,10 @@
     font-size: 100%;
     font-family: system-ui, sans-serif;
     scroll-behavior: smooth;
+
+        /* Personalizacion de la barra de scroll */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-pink) transparent;
 }
 
 *,
@@ -147,19 +151,19 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-@keyframes slideUpIn {
+/* Revelado de imagenes de: https://scroll-driven-animations.style/*/
+
+@keyframes imageReveal {
     from {
         opacity: 0;
-        transform: translateY(2rem);
-        filter: blur(0.25rem);
-
+        clip-path: inset(45% 20% 45% 20%);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
+        clip-path: inset(0% 0% 0% 0%);
     }
+
 }
 
 /* CUSTOM PROPERTIES */
@@ -280,20 +284,6 @@ body {
         align-items: center;
         gap: 2.5rem 5rem;
 
-
-        .Hero-img {
-            width: 100%;
-            max-width: none;
-
-            margin: 0 auto;
-
-            display: block;
-
-            transform: scale(1.35);
-        }
-
-        
-
         .Hero-article--lower {
             margin-top: 15rem;
 
@@ -313,27 +303,18 @@ body {
         text-transform: uppercase;
     }
 
+    /* Titulos accesibles de las categorias del Hero */
     .Hero-h2 {
-        margin-bottom: 4rem;
-        font-family: var(--font-secondary);
-        font-size: 1rem;
-        font-weight: 400;
-        text-transform: uppercase;
+        opacity: 0;
     }
 }
 
-@media (max-width: 1028px) {
+@media (max-width: 1200px) {
     .Hero {
 
         .Hero-objects {
             grid-template-columns: repeat(2, 1fr);
             gap: 3rem;
-
-            .Hero-img {
-                max-width: 20rem;
-
-                transform: none;
-            }
 
             .Hero-article--lower {
                 margin-top: 0;
@@ -347,12 +328,6 @@ body {
         .Hero-objects {
             grid-template-columns: 1fr;
 
-            .Hero-img {
-                width: 100%;
-                max-width: 18rem;
-
-                transform: none;
-            }
 
             .Hero-article--lower {
                 margin-top: 0;
@@ -372,19 +347,13 @@ body {
 
     perspective: 75rem;
 
-    animation: slideUpIn linear;
-    animation-timeline: view();
-    animation-range: entry 0% cover 50%;
-
     .Slider-wrapper {
         width: 100%;
-
-        /*TRANSITION*/
 
         position: relative;
 
         transform: rotateX(0deg);
-        transition: all .5s ease;
+        transition: transform .5s ease;
         transform-style: preserve-3d;
     }
 
@@ -408,7 +377,7 @@ body {
         text-align: center;
         text-transform: uppercase;
 
-        /*TRANSITION*/
+
         backface-visibility: hidden;
 
     }
@@ -424,7 +393,7 @@ body {
         align-items: center;
         gap: 2rem;
 
-        /*TRANSITION*/
+
         transform: rotateX(180deg);
         backface-visibility: hidden;
 
@@ -507,10 +476,7 @@ body {
             width: 50%;
             max-width: 17rem;
 
-            top: 0;
-            right: 0;
             bottom: 0;
-            left: 0;
             margin: auto;
         }
 
@@ -541,21 +507,15 @@ body {
             display: block;
         }
 
-        .Slider-h3--editorial,
-        .Slider-h3--digital,
-        .Slider-h3--web {
-            display: none;
-        }
     }
 }
 
-/* TRANSTION*/
 
 .Slider--flipped .Slider-wrapper {
     transform: rotateX(180deg);
 }
 
-@media (max-width: 1028px) {
+@media (max-width: 1200px) {
     .Slider {
         width: 90%;
         margin: 7rem auto 3rem;
@@ -607,7 +567,7 @@ body {
 /* FEATURED WORK*/
 
 .FeaturedWork {
-    width: 90%;
+    width: 80%;
     max-width: 90rem;
 
     margin: 6rem auto 4rem;
@@ -674,9 +634,6 @@ body {
         flex-flow: column nowrap;
         gap: 1.5rem;
 
-        animation: slideUpIn linear;
-        animation-timeline: view();
-        animation-range: entry 0% cover 50%;
     }
 
     .FeaturedWork-images {
@@ -688,6 +645,10 @@ body {
         .FeaturedWork-image {
             width: 100%;
             display: block;
+
+            animation: imageReveal linear both;
+            animation-timeline: view();
+            animation-range: entry 25% cover 50%;
         }
 
         .FeaturedWork-side {
@@ -722,6 +683,11 @@ body {
 
 }
 
+@media (max-width: 1200px) {
+    .FeaturedWork {
+        width: 90%;
+    }
+}
 
 @media (max-width: 768px) {
     .FeaturedWork {
@@ -760,7 +726,7 @@ body {
     width: 100%;
     background-color: var(--color-yellow);
 
-    padding: 6rem 5% 4rem;
+    padding: 6rem 4rem 4rem;
 
     .Footer-top {
         border-bottom: 0.125rem solid var(--color-text);
@@ -774,7 +740,7 @@ body {
 
         .Footer-h2 {
             font-family: var(--font-primary);
-            font-size: 4rem;
+            font-size: 4.5rem;
             font-weight: 500;
         }
 
@@ -782,7 +748,7 @@ body {
             color: var(--color-text);
 
             font-family: var(--font-secondary);
-            font-size: 1.25rem;
+            font-size: 1.75rem;
             text-decoration: none;
 
             transition: color 0.3s ease;
@@ -790,7 +756,7 @@ body {
     }
 
     .Footer-nav {
-        transition: color 0.3s ease;
+
 
         .Footer-ul {
             margin: 2rem 0 0;
@@ -806,21 +772,23 @@ body {
             color: var(--color-text);
 
             font-family: var(--font-secondary);
-            font-size: 1rem;
+            font-size: 1.15rem;
             text-decoration: none;
             text-transform: uppercase;
+
+            transition: color 0.3s ease;
         }
     }
 
     .Footer-email:hover,
     .Footer-link:hover {
-        color: var(--color-pink);
+        color: var(--color-blue);
     }
 }
 
 @media (max-width: 768px) {
     .Footer {
-        padding: 4rem 5% 3rem;
+        padding: 4rem 1.5rem 3rem;
 
         .Footer-top {
             flex-flow: column nowrap;

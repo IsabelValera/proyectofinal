@@ -1,0 +1,41 @@
+/* Ratón 3D del Hero — WEB & UX/UI. CSS separado y sin alturas fijas. */
+.Hero-object--raton {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Hero-ratonPoster,
+.Hero-ratonCanvas {
+    width: 160%;
+    max-width: none;
+    aspect-ratio: 1 / 1;
+    position: absolute;
+    display: block;
+}
+
+.Hero-ratonPoster[hidden],
+.Hero-ratonCanvas[hidden] {
+    display: none;
+}
+
+@media (max-width: 1200px) {
+    .Hero-object--raton {
+        max-width: 30rem;
+        margin: 0 auto;
+    }
+
+    .Hero-ratonPoster,
+    .Hero-ratonCanvas {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .Hero-object--raton {
+        max-width: 22rem;
+    }
+}

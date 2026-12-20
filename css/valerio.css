@@ -2,6 +2,10 @@
     font-size: 100%;
     font-family: system-ui, sans-serif;
     scroll-behavior: smooth;
+
+    /* Personalizacion de la barra de scroll */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-blue) transparent;
 }
 
 *,
@@ -147,17 +151,27 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-@keyframes slideUpIn {
+@keyframes imageReveal {
     from {
         opacity: 0;
-        transform: translateY(2rem);
-        filter: blur(0.25rem);
+        clip-path: inset(45% 20% 45% 20%);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
+        clip-path: inset(0% 0% 0% 0%);
+    }
+}
+
+/* Rotación de la galleta al hacer scroll */
+
+@keyframes cookieSpin {
+    from {
+        rotate: 0deg;
+    }
+
+    to {
+        rotate: 360deg;
     }
 }
 
@@ -279,7 +293,7 @@ body {
         padding: 0.5rem 0.75rem;
 
         font-family: var(--font-secondary);
-        font-size: 0.75rem;
+        font-size: 0.875rem;
         text-decoration: none;
         text-transform: uppercase;
         transition: background-color 0.3s ease, color 0.3s ease;
@@ -308,7 +322,7 @@ body {
                 color: var(--color-text);
 
                 font-family: var(--font-primary);
-                font-size:clamp(3rem, 8vw, 5rem);
+                font-size: clamp(3rem, 8vw, 5rem);
                 font-weight: 700;
                 line-height: 1;
                 text-transform: uppercase;
@@ -362,9 +376,6 @@ body {
             align-items: start;
             gap: 4rem;
 
-            animation: slideUpIn linear;
-            animation-timeline: view();
-            animation-range: entry 0% cover 30%;
 
             .Project-info {
                 display: flex;
@@ -406,6 +417,10 @@ body {
             .Project-media {
                 width: 100%;
                 position: relative;
+
+                animation: imageReveal linear;
+                animation-timeline: view();
+                animation-range: entry 0% cover 30%;
             }
 
             .Project-media--brand {
@@ -430,8 +445,12 @@ body {
 
                     position: absolute;
                     top: 80%;
-                    left: 65%;
+                    right: 0;
                     transform: rotate(14deg);
+
+                    animation: cookieSpin linear;
+                    animation-timeline: view();
+                    animation-range: entry 0% exit 100%;
                 }
             }
 
@@ -473,7 +492,7 @@ body {
 
                 .Project-image {
                     width: 100%;
-                 
+
                     transform: rotate(4deg);
 
                     @media (max-width: 1024px) {
@@ -488,39 +507,37 @@ body {
 
 
     .NextProject {
-    width: 100%;
-    background-color: var(--color-pink);
-    padding: 2rem 0;
-
-    .NextProject-wrapper {
         width: 100%;
-        padding: 0 3.6rem;
+        background-color: var(--color-pink);
+        padding: 3rem 0;
 
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        align-items: center;
-        gap: 3rem;
-    }
+        .NextProject-wrapper {
+            width: 100%;
+            padding: 0 4rem;
 
-    .NextProject-h2 {
-        color: var(--color-text);
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            align-items: center;
+            gap: 3rem;
+        }
 
-        font-family: var(--font-primary);
-        font-size: 2.5rem;
-        font-weight: 500;
-        text-transform: uppercase;
-    }
+        .NextProject-h2 {
+            font-family: var(--font-primary);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 500;
+            text-transform: uppercase;
+        }
 
-    .NextProject-media {
-        width: 100%;
+        .NextProject-media {
+            width: 100%;
 
-        display: flex;
-        justify-content: flex-end;
+            display: flex;
+            justify-content: flex-end;
+        }
 
         .NextProject-link {
             width: 100%;
             max-width: 25rem;
-
             overflow: hidden;
         }
 
@@ -535,10 +552,10 @@ body {
             transform: scale(1.1);
         }
     }
-}
+
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
 
     .Main {
 
@@ -580,8 +597,9 @@ body {
             display: flex;
             flex-flow: column nowrap;
             gap: 2rem;
-        
-        .Project-row--end{
+        }
+
+        .Project-row--end {
             flex-flow: column-reverse nowrap;
         }
 
@@ -593,7 +611,8 @@ body {
                 font-size: 1.75rem;
                 line-height: 1.1;
             }
-            .Project-h3{
+
+            .Project-h3 {
                 font-size: 1.60rem;
                 line-height: 1.2;
             }
@@ -610,32 +629,45 @@ body {
         }
     }
 
+    .Main .Project .Project-row {
+
         .Project-media {
-
-            .Project-overlay {
-                display: none;
-            }
-        }
-    }
-
-    .Main .NextProject {
-
-        .NextProject-wrapper {
-            padding: 0 5%;
-
+            display: flex;
+            flex-flow: column nowrap;
             gap: 1rem;
         }
 
-        .NextProject-h2 {
-            font-size: 1.5rem;
+        .Project-media--brand {
+
+            .Project-image,
+            .Project-overlay--left,
+            .Project-overlay--right {
+                width: 100%;
+                position: static;
+                transform: none;
+            }
+
+            .Project-overlay--right {
+                width: 70%;
+                align-self: center;
+            }
         }
 
+        .Project-media--identity {
 
+            .Project-image,
+            .Project-overlay {
+                width: 100%;
+                position: static;
+                transform: none;
+            }
+        }
     }
-
-
-
 }
+
+
+
+
 
 /*FOOTER*/
 
@@ -643,7 +675,7 @@ body {
     width: 100%;
     background-color: var(--color-yellow);
 
-    padding: 6rem 5% 4rem;
+    padding: 6rem 4rem 4rem;
 
     .Footer-top {
         border-bottom: 0.125rem solid var(--color-text);
@@ -657,7 +689,7 @@ body {
 
         .Footer-h2 {
             font-family: var(--font-primary);
-            font-size: 4rem;
+            font-size: 4.5rem;
             font-weight: 500;
         }
 
@@ -665,7 +697,7 @@ body {
             color: var(--color-text);
 
             font-family: var(--font-secondary);
-            font-size: 1.25rem;
+            font-size: 1.75rem;
             text-decoration: none;
 
             transition: color 0.3s ease;
@@ -689,7 +721,7 @@ body {
             color: var(--color-text);
 
             font-family: var(--font-secondary);
-            font-size: 1rem;
+            font-size: 1.15rem;
             text-decoration: none;
             text-transform: uppercase;
         }
@@ -697,13 +729,39 @@ body {
 
     .Footer-email:hover,
     .Footer-link:hover {
-        color: var(--color-pink);
+        color: var(--color-blue);
     }
 }
 
 @media (max-width: 768px) {
+    .Main .NextProject {
+
+        .NextProject-wrapper {
+            padding: 0 1.5rem;
+
+            display: flex;
+            flex-flow: column nowrap;
+            align-items: flex-start;
+            gap: 2rem;
+        }
+
+        .NextProject-h2 {
+            font-size: 2.5rem;
+        }
+
+        .NextProject-media {
+            width: 100%;
+            justify-content: flex-start;
+        }
+
+        .NextProject-link {
+            width: 100%;
+            max-width: 25rem;
+        }
+    }
+
     .Footer {
-        padding: 4rem 5% 3rem;
+        padding: 4rem 1.5rem 3rem;
 
         .Footer-top {
             flex-flow: column nowrap;

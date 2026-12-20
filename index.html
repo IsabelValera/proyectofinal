@@ -2,20 +2,52 @@
 <html lang="en">
 
 <head>
+    <!-- Metadatos principales -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Graphic Design, Branding &amp; UX/UI | Isabel Valera</title>
+
     <meta name="description"
         content="Portfolio of Isabel Valera, multidisciplinary graphic designer. Explore branding, editorial design, digital projects and UX/UI work.">
-    <title>Isabel Valera</title>
 
+
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://isabelvalera.github.io/proyectofinal/index.html">
+    <meta property="og:title" content="Graphic Design, Branding &amp; UX/UI | Isabel Valera">
+    <meta property="og:description"
+        content="Explore the creative portfolio of Isabel Valera, featuring branding, editorial design, digital projects and UX/UI.">
+    <meta property="og:image" content="https://isabelvalera.github.io/proyectofinal/assets/opengraph.webp">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Graphic Design, Branding &amp; UX/UI | Isabel Valera">
+    <meta name="twitter:description"
+        content="Explore the creative portfolio of Isabel Valera, featuring branding, editorial design, digital projects and UX/UI.">
+    <meta name="twitter:image" content="https://isabelvalera.github.io/proyectofinal/assets/opengraph.webp">
+    <!-- Favicon -->
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <script src="js/index.js" defer></script>
     <script src="js/cubo.js" defer></script>
     <script src="js/revista.js" defer></script>
+    <script src="js/camara.js" defer></script>
+    <script src="js/raton.js" defer></script>
+    <script src="js/slider-3d.js" defer></script>
 
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/cubo.css">
     <link rel="stylesheet" href="css/revista.css">
+    <link rel="stylesheet" href="css/camara.css">
+    <link rel="stylesheet" href="css/raton.css">
+    <link rel="stylesheet" href="css/slider-3d.css">
+
+    <!-- Conexion anticipada con Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Space+Mono:wght@400;700&amp;display=swap">
 </head>
@@ -26,26 +58,27 @@
 
     <header class="Header">
         <div class="Header-wrapper">
+
+            <!-- Logotipo principal -->
+
             <h1 class="Header-h1">
-
-
-
-                <a href="index.html" class="Header-logoLink">
+                <a href="index.html" title="Go to homepage" class="Header-logoLink">
                     <img class="Header-logo" src="assets/logo-svg.svg" alt="Logotipo de Isabel Valera">
                 </a>
-
             </h1>
+
+            <!-- Navegación principal -->
 
             <nav class="Header-nav">
                 <ul class="Header-ul">
                     <li class="Header-li">
-                        <a href="work.html" class="Header-link">work</a>
+                        <a href="work.html" title="Explore my work" class="Header-link">work</a>
                     </li>
                     <li class="Header-li">
-                        <a href="contact.html" class="Header-link">contact</a>
+                        <a href="contact.html" title="Get in touch" class="Header-link">contact</a>
                     </li>
                     <li class="Header-li">
-                        <a href="aboutme.html" class="Header-link">about me</a>
+                        <a href="aboutme.html" title="Learn more about me" class="Header-link">about me</a>
                     </li>
                 </ul>
             </nav>
@@ -62,7 +95,7 @@
             <div class="Hero-objects">
 
                 <article class="Hero-article">
-                    <a href="brand.html" class="Hero-link">
+                    <a href="brand.html" title="Explore Branding &amp; Identity projects" class="Hero-link">
                         <h2 class="Hero-h2">branding &amp; identity</h2>
 
                         <div class="Hero-objectWrapper">
@@ -82,11 +115,12 @@
                 </article>
 
                 <article class="Hero-article Hero-article--lower">
-                    <a href="work.html" class="Hero-link">
+                    <a href="work.html" title="Explore Editorial &amp; Print projects" class="Hero-link">
                         <h2 class="Hero-h2">editorial &amp; print</h2>
 
                         <div class="Hero-objectWrapper">
                             <div class="Hero-object Hero-object--revista">
+
                                 <!-- Revista 3D integrada con ayuda de IA -->
 
                                 <img class="Hero-revistaPoster" src="assets/revista-inicio.png"
@@ -101,24 +135,40 @@
                 </article>
 
                 <article class="Hero-article">
-                    <a href="work.html" class="Hero-link">
+                    <a href="work.html" title="Explore Digital &amp; Social projects" class="Hero-link">
                         <h2 class="Hero-h2">digital &amp; social</h2>
 
                         <div class="Hero-objectWrapper">
-                            <div class="Hero-object">
-                                <img class="Hero-img" src="assets/social.webp" alt="Camara para Digital & Social">
+                            <div class="Hero-object Hero-object--camara">
+
+                                <!-- Camara 3D integrada con ayuda de IA -->
+
+                                <img class="Hero-camaraPoster" src="assets/camara-inicio.png"
+                                    alt="Cámara de papel para Digital &amp; Social">
+
+                                <canvas class="Hero-camaraCanvas" hidden>
+                                    Cámara tridimensional de Digital &amp; Social
+                                </canvas>
                             </div>
                         </div>
                     </a>
                 </article>
 
                 <article class="Hero-article Hero-article--lower">
-                    <a href="work.html" class="Hero-link">
+                    <a href="work.html" title="Explore Web &amp; UX/UI projects" class="Hero-link">
                         <h2 class="Hero-h2">web &amp; UX/UI</h2>
 
                         <div class="Hero-objectWrapper">
-                            <div class="Hero-object">
-                                <img class="Hero-img" src="assets/web.webp" alt="Mouse para Web & UX/UI">
+
+                            <!-- Raton 3D  integrado con ayuda de IA -->
+
+                            <div class="Hero-object Hero-object--raton">
+                                <img class="Hero-ratonPoster" src="assets/raton-inicio.png"
+                                    alt="Ratón cromado rosa para Web &amp; UX/UI">
+
+                                <canvas class="Hero-ratonCanvas" hidden>
+                                    Ratón tridimensional de Web &amp; UX/UI
+                                </canvas>
                             </div>
                         </div>
                     </a>
@@ -136,7 +186,10 @@
         <section class="Slider">
             <div class="Slider-wrapper">
 
-                <button type="button" class="Slider-card Slider-card--pink">
+                <!-- Boton para girar la tarjeta -->
+
+                <button type="button" class="Slider-card Slider-card--pink" title="Discover what I do"
+                    aria-label="Discover what I do">
                     read more
                 </button>
 
@@ -151,28 +204,53 @@
                     <div class="Slider-preview">
                         <div class="Slider-controls">
 
-                            <button type="button" class="Slider-previous">
+                            <!-- Proyecto anterior del slider -->
+                            <button type="button" class="Slider-previous" title="Previous category"
+                                aria-label="Previous category">
                                 ◀
                             </button>
 
+                            <!-- Integracion de objetos 3D con ayuda de la IA-->
 
 
-                            <img src="assets/branding.webp" alt="Cubo 3D de Branding &amp; Identity"
-                                class="Slider-img Slider-img--brand">
+                            <div class="Slider-img Slider-img--brand">
+                                <img class="Slider-cuboPoster" src="assets/branding.webp"
+                                    alt="Cubo de felpa Branding &amp; Identity">
 
-                            <img src="assets/editorial.webp" alt="Revista 3D de Editorial &amp; Print"
-                                class="Slider-img Slider-img--editorial">
+                                <canvas class="Slider-cuboCanvas" hidden>
+                                    Cubo tridimensional de Branding &amp; Identity
+                                </canvas>
+                            </div>
 
-                            <img src="assets/social.webp" alt="Camara 3D de Social &amp; Digital"
-                                class="Slider-img Slider-img--digital">
+                            <div class="Slider-img Slider-img--editorial">
+                                <img class="Slider-revistaPoster" src="assets/editorial.webp"
+                                    alt="Revista de Editorial &amp; Print">
 
-                            <img src="assets/web.webp" alt="Raton 3D de Web &amp; Ux/UI"
-                                class="Slider-img Slider-img--web">
+                                <canvas class="Slider-revistaCanvas" hidden>
+                                    Revista tridimensional de Editorial &amp; Print
+                                </canvas>
+                            </div>
 
+                            <div class="Slider-img Slider-img--digital">
+                                <img class="Slider-camaraPoster" src="assets/social.webp"
+                                    alt="Cámara de papel para Digital &amp; Social">
 
+                                <canvas class="Slider-camaraCanvas" hidden>
+                                    Cámara tridimensional de Digital &amp; Social
+                                </canvas>
+                            </div>
 
+                            <div class="Slider-img Slider-img--web">
+                                <img class="Slider-ratonPoster" src="assets/web.webp"
+                                    alt="Ratón cromado rosa para Web &amp; UX/UI">
 
-                            <button type="button" class="Slider-next">
+                                <canvas class="Slider-ratonCanvas" hidden>
+                                    Ratón tridimensional de Web &amp; UX/UI
+                                </canvas>
+                            </div>
+
+                            <!-- Proyecto siguiente del slider -->
+                            <button type="button" class="Slider-next" title="Next category" aria-label="Next category">
                                 ▶
                             </button>
                         </div>
@@ -199,14 +277,14 @@
                     <div class="FeaturedWork-images">
 
                         <img src="assets/maho-apron-compact.webp" class="FeaturedWork-image FeaturedWork-image--main"
-                            alt="Logo de Maho. en un delantal">
+                            alt="Logo de Maho. en un delantal" loading="lazy">
                         <div class="FeaturedWork-side">
 
                             <img src="assets/maho-packaging.webp" class="FeaturedWork-image FeaturedWork-image--top"
-                                alt="Bolsa y caja de Maho.">
+                                alt="Bolsa y caja de Maho." loading="lazy">
 
                             <img src="assets/maho-pottery.png" alt="Manos moldeando con un torno"
-                                class="FeaturedWork-image FeaturedWork-image--bottom">
+                                class="FeaturedWork-image FeaturedWork-image--bottom" loading="lazy">
                         </div>
 
                     </div>
@@ -229,13 +307,17 @@
             </div>
         </section>
     </main>
+
     <!-- Footer -->
+     
     <footer class="Footer">
 
         <div class="Footer-top">
             <h2 class="Footer-h2">let's talk</h2>
 
-            <a href="mailto:isabelsanchezvalera.94@gmail.com" class="Footer-email">isabelsanchezvalera.94@gmail.com</a>
+            <a href="mailto:isabelsanchezvalera.94@gmail.com" class="Footer-email" title="Send me an email">
+                isabelsanchezvalera.94@gmail.com
+            </a>
 
         </div>
 
@@ -243,15 +325,15 @@
             <ul class="Footer-ul">
                 <li class="Footer-li">
                     <a href="https://www.linkedin.com/in/isabel-s%C3%A1nchez-valera-14609a1a1/" class="Footer-link"
-                        rel="noreferrer noopener" target="_blank">linkedin</a>
+                        rel="noreferrer noopener" title="Visit my LinkedIn profile" target="_blank">linkedin</a>
                 </li>
                 <li class="Footer-li">
                     <a href="https://www.instagram.com/vitacalamite" class="Footer-link" rel="noopener noreferrer"
-                        target="_blank">instagram</a>
+                        title="Visit my Instagram profile" target="_blank">instagram</a>
                 </li>
                 <li class="Footer-li">
                     <a href="https://www.behance.net/malasvecinas" class="Footer-link" rel="noopener noreferrer"
-                        target="_blank">Behance</a>
+                        title="Visit my Behance portfolio" target="_blank">Behance</a>
                 </li>
             </ul>
         </nav>

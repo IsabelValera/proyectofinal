@@ -1,75 +1,98 @@
 'use strict'
 
-// Cuando CLICK en .Slider-card--pink LE TOGGLE Slider--flipped
-// Cuando CLICK en .Slider-card--blue LE TOGGLE Slider--flipped
 
-// TODOS .Slider-img LE REMOVE isVisible
-// TODOS .Slider-h3 LE REMOVE isVisible
-// .Slider-img con INDEX foto LE ADD isVisible
-// .Slider-h3 con INDEX foto LE ADD isVisible
+    // Código original reorganizado y optimizado con ayuda de IA.
+    // Se han mejorado los handlers, los selectores y la estructura mediante una IIFE.
 
-// Cuando CLICK en .Slider-next
-// Al evento CLICK LE STOP PROPAGATION
-// FOTO hace ++
-//Cuando hago CLICK en .Slider-previous
-//Al evento CLICK LE STOP PROPAGATION
-//FOTO hace --
+    ; (() => {
 
-let foto = 0
+        const slider = document.querySelector(`.Slider`)
 
-const slider = document.querySelector(`.Slider`)
-const button = document.querySelector(`.Slider-card--pink`)
-const blueCard = document.querySelector(`.Slider-card--blue`)
-
-const sliderNext = document.querySelector(`.Slider-next`)
-const sliderPrevious = document.querySelector(`.Slider-previous`)
-
-const sliderImg = document.querySelectorAll(`.Slider-img`)
-const sliderTitles = document.querySelectorAll(`.Slider-h3`)
-
-const heroModel = document.querySelectorAll(`.Hero-model`)
+        if (!slider) return
 
 
-const mostrarFoto = () => {
-    sliderImg.forEach((_, i) => {
-        sliderImg[i].classList.remove(`isVisible`)
-        sliderTitles[i].classList.remove(`isVisible`)
-    })
+        const button = slider.querySelector(`.Slider-card--pink`)
+        const blueCard = slider.querySelector(`.Slider-card--blue`)
 
-    sliderImg[foto].classList.add(`isVisible`)
-    sliderTitles[foto].classList.add(`isVisible`)
-}
- mostrarFoto()
+        const sliderNext = slider.querySelector(`.Slider-next`)
+        const sliderPrevious = slider.querySelector(`.Slider-previous`)
 
-button.addEventListener(`click`, (e) => {
-    slider.classList.toggle(`Slider--flipped`)
-})
+        const sliderImg = slider.querySelectorAll(`.Slider-img`)
+        const sliderTitles = slider.querySelectorAll(`.Slider-h3`)
 
-blueCard.addEventListener(`click`, (e) => {
-    slider.classList.toggle(`Slider--flipped`)
-})
+        let foto = 0
+
+        // TODOS .Slider-img LE REMOVE isVisible
+        // TODOS .Slider-h3 LE REMOVE isVisible
+        // .Slider-img con INDEX foto LE ADD isVisible
+        // .Slider-h3 con INDEX foto LE ADD isVisible
 
 
-sliderNext.addEventListener(`click`, (e) => {
-    e.stopPropagation()
-    foto++
+        const mostrarFoto = () => {
 
-    if (foto > 3) {
-        foto = 0
-    }
+            sliderImg.forEach((imagen) => {
+                imagen.classList.remove(`isVisible`)
+            })
 
-    mostrarFoto()
-})
+            sliderTitles.forEach((titulo) => {
+                titulo.classList.remove(`isVisible`)
+            })
+
+            sliderImg[foto].classList.add(`isVisible`)
+            sliderTitles[foto].classList.add(`isVisible`)
+        }
+
+        // Cuando CLICK en .Slider-card--pink LE TOGGLE Slider--flipped
+        // Cuando CLICK en .Slider-card--blue LE TOGGLE Slider--flipped
 
 
-sliderPrevious.addEventListener(`click`, (e) => {
-    e.stopPropagation()
-    foto--
+        const handleCardClick = () => {
+            slider.classList.toggle(`Slider--flipped`)
+        }
+        // Cuando CLICK en .Slider-next
+        // Al evento CLICK LE STOP PROPAGATION
+        // FOTO hace ++
 
-    if (foto < 0) {
-        foto = 3
-    }
+        const handleNextClick = (e) => {
 
-    mostrarFoto()
-})
+            e.stopPropagation()
 
+            foto++
+
+            if (foto > sliderImg.length - 1) {
+                foto = 0
+            }
+
+            mostrarFoto()
+        }
+
+        // Cuando hago CLICK en .Slider-previous
+        // Al evento CLICK LE STOP PROPAGATION
+        // FOTO hace --
+
+        const handlePreviousClick = (e) => {
+
+            e.stopPropagation()
+
+            foto--
+
+            if (foto < 0) {
+                foto = sliderImg.length - 1
+            }
+
+            mostrarFoto()
+        }
+
+        // EVENTOS
+
+        button.addEventListener(`click`, handleCardClick)
+        blueCard.addEventListener(`click`, handleCardClick)
+
+        sliderNext.addEventListener(`click`, handleNextClick)
+        sliderPrevious.addEventListener(`click`, handlePreviousClick)
+
+        // ESTADO INICIAL
+
+        mostrarFoto()
+
+    })()
